@@ -1,0 +1,1409 @@
+
+/* =========================================
+   1. GLOBAL VARIABLES
+========================================= */
+
+:root {
+    --bg-primary: #101116;
+    --bg-secondary: #171920;
+    --bg-surface: #1c1e26;
+    --bg-hover: #282b35;
+
+    --accent: #eab94e;
+    --accent-hover: #f5cd73;
+    --accent-muted: rgba(234, 185, 78, 0.12);
+
+    --text-primary: #f5f5f5;
+    --text-secondary: #9ca3af;
+    --text-muted: #737985;
+
+    --border-color: #30323c;
+    --danger: #ef4444;
+    --success: #22c55e;
+
+    --font-family: "Inter", "Segoe UI", Arial, sans-serif;
+
+    --container-width: 1440px;
+    --header-height: 76px;
+
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --radius-large: 16px;
+
+    --transition: 0.25s ease;
+
+    --shadow-small: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-large: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   2. RESET AND GLOBAL STYLES
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a,
+input {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg-primary);
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+
+/* =========================================
+   3. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+
+/* =========================================
+   4. REUSABLE BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-muted);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   5. HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background-color: rgba(16, 17, 22, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar {
+    min-height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.logo {
+    display: inline-block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    white-space: nowrap;
+    color: var(--text-primary);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    position: relative;
+    display: block;
+
+    padding: 25px 0;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+
+    transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+
+    bottom: 14px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background-color: var(--accent);
+    border-radius: 2px;
+
+    transition: width var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   6. SEARCH BAR
+========================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+    max-width: 360px;
+    min-width: 0;
+    margin-left: auto;
+
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    overflow: hidden;
+
+    transition: border-color var(--transition);
+}
+
+.search-form:focus-within {
+    border-color: var(--accent);
+}
+
+.search-form input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 11px 14px;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    border: none;
+    outline: none;
+
+    font-size: 0.85rem;
+}
+
+.search-form input:focus-visible {
+    outline: none;
+}
+
+.search-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-button {
+    padding: 11px 15px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    border: none;
+    border-left: 1px solid var(--border-color);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.search-button:hover {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+}
+
+.search-button:focus-visible {
+    outline-offset: -3px;
+}
+
+
+/* =========================================
+   7. AUTHENTICATION CONTROLS
+========================================= */
+
+.auth-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-controls .btn {
+    padding: 9px 17px;
+    font-size: 0.85rem;
+}
+
+.mobile-menu-button {
+    display: none;
+
+    background: transparent;
+    color: var(--text-primary);
+    border: none;
+
+    padding: 8px;
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   8. FEATURED MOVIE / HERO
+========================================= */
+
+.hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 580px;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: var(--bg-secondary);
+
+    background-image: linear-gradient(
+        120deg,
+        #101116,
+        #242a39,
+        #343d50
+    );
+
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 17, 22, 0.98) 0%,
+            rgba(16, 17, 22, 0.85) 25%,
+            rgba(16, 17, 22, 0.4) 60%,
+            rgba(16, 17, 22, 0.05) 100%
+        ),
+        linear-gradient(
+            0deg,
+            var(--bg-primary) 0%,
+            transparent 45%
+        );
+}
+
+.hero-content {
+    position: relative;
+    padding-top: 70px;
+    padding-bottom: 90px;
+}
+
+.section-label {
+    display: inline-block;
+
+    margin-bottom: 18px;
+    padding: 6px 12px;
+
+    background-color: var(--accent-muted);
+    color: var(--accent);
+
+    border: 1px solid rgba(234, 185, 78, 0.25);
+    border-radius: var(--radius-small);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 760px;
+
+    margin-bottom: 20px;
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    text-wrap: balance;
+}
+
+.movie-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.movie-meta:empty {
+    display: none;
+}
+
+.movie-meta .rating {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin-bottom: 32px;
+
+    color: #c5c8d0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-actions .btn {
+    padding: 14px 26px;
+}
+
+.hero-actions .btn-outline {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-actions .btn-outline:hover {
+    background-color: var(--accent-muted);
+    border-color: var(--accent);
+}
+
+#featuredFavoriteButton.is-favorite {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   9. MOVIE COLLECTIONS
+========================================= */
+
+.movie-collections {
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+.movie-section {
+    margin-bottom: 55px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.section-header h2 {
+    position: relative;
+    padding-left: 15px;
+
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+.section-header h2::before {
+    content: "";
+    position: absolute;
+
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+
+    width: 4px;
+
+    background-color: var(--accent);
+    border-radius: 4px;
+}
+
+.view-all {
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: color var(--transition);
+}
+
+.view-all::after {
+    content: " \2192";
+}
+
+.view-all:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   10. RESPONSIVE MOVIE GRID
+========================================= */
+
+.movie-grid {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.movie-grid:empty::before {
+    content: "Movies will appear here once loaded.";
+
+    grid-column: 1 / -1;
+
+    padding: 35px 20px;
+
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-medium);
+
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+/* =========================================
+   11. MOVIE CARDS
+========================================= */
+
+.movie-card {
+    position: relative;
+    min-width: 0;
+
+    transition: transform var(--transition);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.movie-poster-container {
+    position: relative;
+
+    aspect-ratio: 2 / 3;
+
+    background-color: var(--bg-surface);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-small);
+
+    transition:
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.movie-card:hover .movie-poster-container {
+    border-color: rgba(234, 185, 78, 0.6);
+    box-shadow: var(--shadow-large);
+}
+
+.movie-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05);
+}
+
+.movie-rating {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    background-color: rgba(16, 17, 22, 0.88);
+    color: var(--accent);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-small);
+
+    backdrop-filter: blur(8px);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+.movie-rating::before {
+    content: "\2605";
+}
+
+.movie-rating:empty {
+    display: none;
+}
+
+.movie-card-content {
+    padding: 12px 2px 0;
+}
+
+.movie-title {
+    margin-bottom: 3px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.movie-title-link {
+    transition: color var(--transition);
+}
+
+.movie-title-link:hover {
+    color: var(--accent);
+}
+
+.movie-year {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   12. FAVORITE BUTTONS
+========================================= */
+
+.favorite-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: rgba(16, 17, 22, 0.85);
+    color: var(--text-primary);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+
+    backdrop-filter: blur(8px);
+
+    font-size: 1.4rem;
+    line-height: 1;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.favorite-button:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    transform: scale(1.1);
+}
+
+.favorite-button.is-favorite,
+.favorite-button[aria-pressed="true"] {
+    color: var(--danger);
+    border-color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+
+/* =========================================
+   13. ACCOUNT PROMOTION BANNER
+========================================= */
+
+.account-banner {
+    padding: 70px 0;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(234, 185, 78, 0.08),
+            transparent 65%
+        ),
+        var(--bg-secondary);
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-banner-content {
+    text-align: center;
+}
+
+.account-banner h2 {
+    margin-bottom: 12px;
+
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.account-banner p {
+    max-width: 550px;
+    margin: 0 auto 25px;
+
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.site-footer {
+    background-color: #0c0d11;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+
+    padding-top: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand .logo {
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    max-width: 300px;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.footer-links,
+.footer-attribution {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-content h3 {
+    margin-bottom: 6px;
+
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.footer-links a,
+.footer-attribution a {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+
+    transition: color var(--transition);
+}
+
+.footer-links a:hover,
+.footer-attribution a:hover {
+    color: var(--accent);
+}
+
+.footer-attribution p {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    padding: 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   15. APPLICATION STATUS / NOTIFICATIONS
+========================================= */
+
+.app-status {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+
+    max-width: 350px;
+
+    padding: 15px 22px;
+
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow-large);
+
+    font-size: 0.9rem;
+
+    animation: notification-in 0.3s ease;
+}
+
+.app-status:empty {
+    display: none;
+}
+
+.app-status.success {
+    border-left-color: var(--success);
+}
+
+.app-status.error {
+    border-left-color: var(--danger);
+}
+
+@keyframes notification-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   16. LOADING SKELETONS
+========================================= */
+
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--bg-surface) 25%,
+        var(--bg-hover) 50%,
+        var(--bg-surface) 75%
+    );
+
+    background-size: 200% 100%;
+
+    animation: skeleton-loading 1.5s infinite linear;
+
+    border-radius: var(--radius-medium);
+}
+
+.skeleton-poster {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+}
+
+.skeleton-title {
+    width: 80%;
+    height: 14px;
+    margin-top: 12px;
+}
+
+.skeleton-text {
+    width: 45%;
+    height: 10px;
+    margin-top: 8px;
+}
+
+@keyframes skeleton-loading {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+
+/* =========================================
+   17. EMPTY AND ERROR STATES
+========================================= */
+
+.empty-state,
+.error-state {
+    grid-column: 1 / -1;
+
+    padding: 60px 25px;
+
+    background-color: var(--bg-secondary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    text-align: center;
+}
+
+.empty-state h2,
+.empty-state h3,
+.error-state h2,
+.error-state h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.empty-state p,
+.error-state p {
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.error-state h2,
+.error-state h3 {
+    color: var(--danger);
+}
+
+
+/* =========================================
+   18. LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .hero {
+        min-height: 680px;
+    }
+
+    .movie-grid {
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================
+   19. SMALL DESKTOP / LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .container {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .navbar {
+        gap: 22px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .search-form {
+        max-width: 280px;
+    }
+
+}
+
+
+/* =========================================
+   20. TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 16px;
+
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .search-form {
+        order: 4;
+
+        flex: 1 0 100%;
+        max-width: none;
+
+        margin-left: 0;
+    }
+
+    .auth-controls {
+        margin-left: auto;
+    }
+
+    .nav-links a {
+        padding: 10px 0;
+    }
+
+    .nav-links a::after {
+        bottom: 2px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .footer-content {
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   21. MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: 64px;
+    }
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        order: 2;
+    }
+
+    .nav-links {
+        display: none;
+        order: 3;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        width: 100%;
+
+        background-color: var(--bg-secondary);
+
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-medium);
+
+        padding: 8px 16px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 0;
+    }
+
+    .nav-links a::after {
+        bottom: 5px;
+    }
+
+    .auth-controls {
+        gap: 6px;
+    }
+
+    .auth-controls .btn {
+        padding: 7px 12px;
+        font-size: 0.75rem;
+    }
+
+    .hero {
+        min-height: 460px;
+        background-position: 65% center;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(16, 17, 22, 0.92),
+                rgba(16, 17, 22, 0.4)
+            ),
+            linear-gradient(
+                0deg,
+                var(--bg-primary),
+                transparent 80%
+            );
+    }
+
+    .hero-content {
+        padding-top: 50px;
+        padding-bottom: 55px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions .btn {
+        padding: 12px 18px;
+        font-size: 0.8rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .section-header {
+        margin-bottom: 18px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .movie-section {
+        margin-bottom: 40px;
+    }
+
+    .movie-title {
+        font-size: 0.85rem;
+    }
+
+    .movie-year {
+        font-size: 0.75rem;
+    }
+
+    .account-banner {
+        padding: 45px 0;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =========================================
+   22. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .logo {
+        font-size: 1.35rem;
+    }
+
+    .auth-controls .btn {
+        padding: 6px 9px;
+        font-size: 0.7rem;
+    }
+
+    .mobile-menu-button {
+        padding: 5px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .section-label {
+        font-size: 0.65rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    .hero-actions {
+        gap: 8px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .movie-rating {
+        top: 7px;
+        left: 7px;
+        padding: 4px 7px;
+        font-size: 0.7rem;
+    }
+
+    .favorite-button {
+        top: 7px;
+        right: 7px;
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .app-status {
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        max-width: none;
+    }
+
+}
+
+
+/* =========================================
+   23. ACCESSIBILITY / REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .movie-card:hover,
+    .movie-card:hover .movie-poster,
+    .favorite-button:hover,
+    .btn-primary:hover {
+        transform: none;
+    }
+
+}

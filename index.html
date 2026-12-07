@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Discover movies, explore ratings, and save your favorite films.">
+
+    <title>CineScope | Discover Movies</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- ==============================
+         HEADER / NAVIGATION
+    =============================== -->
+
+    <header class="site-header">
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                Cine<span>Scope</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <a href="index.html" class="active" aria-current="page">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="discover.html">Discover</a>
+                </li>
+                <li>
+                    <a href="favorites.html">Favorites</a>
+                </li>
+            </ul>
+
+            <form class="search-form"
+                  id="searchForm"
+                  action="search.html"
+                  method="get"
+                  role="search">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    name="query"
+                    placeholder="Search movies..."
+                    aria-label="Search movies"
+                    required
+                >
+
+                <button type="submit" class="search-button">
+                    Search
+                </button>
+
+            </form>
+
+            <div class="auth-controls" id="authControls">
+
+                <a href="login.html" class="btn btn-outline">
+                    Sign In
+                </a>
+
+                <a href="register.html" class="btn btn-primary">
+                    Sign Up
+                </a>
+
+            </div>
+
+            <button
+                type="button"
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false">
+
+                &#9776;
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- ==============================
+             FEATURED MOVIE / HERO
+        =============================== -->
+
+        <section class="hero" id="featuredMovie"
+                 aria-labelledby="featuredTitle">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content container">
+
+                <span class="section-label">
+                    Featured Movie
+                </span>
+
+                <h1 id="featuredTitle">
+                    Discover Your Next Favorite Movie
+                </h1>
+
+                <div class="movie-meta" id="featuredMeta">
+
+                    <!-- Movie year, genres and rating -->
+
+                </div>
+
+                <p class="hero-description"
+                   id="featuredDescription">
+
+                    Explore popular films, discover new releases,
+                    and build your personal collection of favorites.
+
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="discover.html"
+                       class="btn btn-primary"
+                       id="featuredDetailsButton">
+
+                        Explore Movies
+
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="featuredFavoriteButton"
+                            hidden>
+
+                        Add to Favorites
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             MOVIE COLLECTIONS
+        =============================== -->
+
+        <div class="container movie-collections">
+
+            <!-- Trending Movies -->
+
+            <section class="movie-section"
+                     aria-labelledby="trendingHeading">
+
+                <div class="section-header">
+
+                    <h2 id="trendingHeading">Trending Now</h2>
+
+                    <a href="discover.html?category=trending"
+                       class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="movie-grid" id="trendingMovies">
+
+                    <!-- Dynamically populated by TMDB -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Popular Movies -->
+
+            <section class="movie-section"
+                     aria-labelledby="popularHeading">
+
+                <div class="section-header">
+
+                    <h2 id="popularHeading">Popular Movies</h2>
+
+                    <a href="discover.html?category=popular"
+                       class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="movie-grid" id="popularMovies">
+
+                    <!-- Dynamically populated by TMDB -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Now Playing -->
+
+            <section class="movie-section"
+                     aria-labelledby="nowPlayingHeading">
+
+                <div class="section-header">
+
+                    <h2 id="nowPlayingHeading">Now Playing</h2>
+
+                    <a href="discover.html?category=now_playing"
+                       class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="movie-grid" id="nowPlayingMovies">
+
+                    <!-- Dynamically populated by TMDB -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Top Rated Movies -->
+
+            <section class="movie-section"
+                     aria-labelledby="topRatedHeading">
+
+                <div class="section-header">
+
+                    <h2 id="topRatedHeading">Top Rated Movies</h2>
+
+                    <a href="discover.html?category=top_rated"
+                       class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="movie-grid" id="topRatedMovies">
+
+                    <!-- Dynamically populated by TMDB -->
+
+                </div>
+
+            </section>
+
+
+            <!-- Upcoming Movies -->
+
+            <section class="movie-section"
+                     aria-labelledby="upcomingHeading">
+
+                <div class="section-header">
+
+                    <h2 id="upcomingHeading">Upcoming Movies</h2>
+
+                    <a href="discover.html?category=upcoming"
+                       class="view-all">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="movie-grid" id="upcomingMovies">
+
+                    <!-- Dynamically populated by TMDB -->
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ==============================
+             ACCOUNT PROMOTION
+        =============================== -->
+
+        <section class="account-banner" id="accountBanner">
+
+            <div class="container account-banner-content">
+
+                <h2>Make It Your Movie Collection</h2>
+
+                <p>
+                    Create a free account to save your favorite movies
+                    and keep your personal collection in one place.
+                </p>
+
+                <a href="register.html" class="btn btn-primary">
+                    Create an Account
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         REUSABLE MOVIE CARD TEMPLATE
+    =============================== -->
+
+    <template id="movieCardTemplate">
+
+        <article class="movie-card">
+
+            <div class="movie-poster-container">
+
+                <a class="movie-link">
+
+                    <img class="movie-poster"
+                         alt=""
+                         loading="lazy">
+
+                </a>
+
+                <span class="movie-rating"></span>
+
+                <button type="button"
+                        class="favorite-button"
+                        aria-label="Add to favorites"
+                        aria-pressed="false">
+
+                    &#9825;
+
+                </button>
+
+            </div>
+
+            <div class="movie-card-content">
+
+                <h3 class="movie-title">
+
+                    <a class="movie-title-link"></a>
+
+                </h3>
+
+                <p class="movie-year"></p>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- ==============================
+         APPLICATION STATUS
+    =============================== -->
+
+    <div id="appStatus"
+         class="app-status"
+         role="status"
+         aria-live="polite">
+    </div>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    Cine<span>Scope</span>
+                </a>
+
+                <p>
+                    Discover, explore, and save your favorite movies.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="discover.html">Discover</a>
+                <a href="favorites.html">Favorites</a>
+
+            </div>
+
+            <div class="footer-attribution">
+
+                <h3>Movie Data</h3>
+
+                <a href="https://www.themoviedb.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    The Movie Database (TMDB)
+
+                </a>
+
+                <p>
+                    This product uses the TMDB API but is not
+                    endorsed or certified by TMDB.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 CineScope. Capstone II Project.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript modules -->
+
+    <script type="module" src="js/home.js"></script>
+
+</body>
+
+</html>
