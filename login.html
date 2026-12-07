@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sign in to CineScope and access your favorite movies.">
+
+    <title>Sign In | CineScope</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         1. HEADER
+    ========================================== -->
+
+    <header class="site-header">
+
+        <nav class="navbar container"
+             aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                Cine<span>Scope</span>
+            </a>
+
+            <div class="auth-navigation">
+
+                <a href="index.html"
+                   class="btn btn-outline">
+
+                    Return Home
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================
+         2. LOGIN PAGE
+    ========================================== -->
+
+    <main class="auth-page">
+
+        <div class="auth-container">
+
+            <section class="auth-card"
+                     aria-labelledby="loginHeading">
+
+
+                <!-- Login Heading -->
+
+                <div class="auth-heading">
+
+                    <div class="auth-icon"
+                         aria-hidden="true">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="40"
+                             height="40"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+
+                            <polyline points="10 17 15 12 10 7"/>
+
+                            <line x1="15" y1="12" x2="3" y2="12"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h1 id="loginHeading">
+                        Welcome Back
+                    </h1>
+
+                    <p>
+                        Sign in to access your favorite movies.
+                    </p>
+
+                </div>
+
+
+                <!-- =========================================
+                     3. LOGIN STATUS
+                ========================================== -->
+
+                <div class="auth-message auth-error"
+                     id="loginError"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <div class="auth-message auth-success"
+                     id="loginSuccess"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+
+                <!-- =========================================
+                     4. LOGIN FORM
+                ========================================== -->
+
+                <form id="loginForm"
+                      class="auth-form"
+                      method="post">
+
+
+                    <!-- Email Address -->
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="loginEmail"
+                               name="email"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    id="toggleLoginPassword"
+                                    aria-label="Show password"
+                                    aria-controls="loginPassword"
+                                    aria-pressed="false">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         5. LOGIN OPTIONS
+                    ========================================== -->
+
+                    <div class="auth-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox"
+                                   id="rememberMe"
+                                   name="rememberMe"
+                                   checked>
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <button type="button"
+                                class="forgot-password"
+                                id="forgotPasswordButton"
+                                disabled>
+
+                            Forgot password?
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         6. SUBMIT BUTTON
+                    ========================================== -->
+
+                    <button type="submit"
+                            class="btn btn-primary auth-submit-button"
+                            id="loginButton"
+                            disabled>
+
+                        <span id="loginButtonText">
+                            Sign In
+                        </span>
+
+                        <span class="auth-spinner"
+                              id="loginSpinner"
+                              aria-hidden="true"
+                              hidden>
+                        </span>
+
+                    </button>
+
+                    <noscript>
+
+                        <p>
+                            JavaScript must be enabled to sign in.
+                        </p>
+
+                    </noscript>
+
+                </form>
+
+
+                <!-- =========================================
+                     7. CREATE ACCOUNT LINK
+                ========================================== -->
+
+                <div class="auth-divider"></div>
+
+                <div class="auth-footer">
+
+                    <p>
+
+                        Don't have an account?
+
+                        <a href="register.html">
+                            Create Account
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         8. SITE FOOTER
+    ========================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    Cine<span>Scope</span>
+                </a>
+
+                <p>
+                    Discover, explore, and save your favorite movies.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="login.html">Sign In</a>
+
+                <a href="register.html">Create Account</a>
+
+            </div>
+
+            <div class="footer-attribution">
+
+                <h3>Movie Data</h3>
+
+                <a href="https://www.themoviedb.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    The Movie Database (TMDB)
+
+                </a>
+
+                <p>
+                    This product uses the TMDB API but is not
+                    endorsed or certified by TMDB.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 CineScope. Capstone II Project.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         9. AUTHENTICATION JAVASCRIPT
+    ========================================== -->
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

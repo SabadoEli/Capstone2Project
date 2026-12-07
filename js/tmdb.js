@@ -29,9 +29,15 @@ async function fetchFromTMDB(endpoint, params = {}) {
         const response = await fetch(url);
 
         if (!response.ok) {
+
+            const errorData = await response.json();
+
+            console.error("TMDB Error Details:", errorData);
+
             throw new Error(
-                `TMDB API Error: ${response.status}`
+                `TMDB API Error: ${response.status} - ${errorData.status_message}`
             );
+
         }
 
         return await response.json();
@@ -149,7 +155,7 @@ export async function getMovieDetails(movieId) {
 
     return fetchFromTMDB(`/movie/${movieId}`, {
         append_to_response:
-            "credits,videos,similar,recommendations"
+            "credits,videos,similar,recommendations,release_dates"
     });
 
 }

@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore movie details, actors, ratings, trailers, and more.">
+
+    <title>Movie Details | CineScope</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movie.css">
+    <link rel="stylesheet" href="css/search.css">
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         HEADER / NAVIGATION
+    =============================== -->
+
+    <header class="site-header">
+
+        <nav class="navbar container"
+             aria-label="Main navigation">
+
+            <a href="index.html" class="logo">
+                Cine<span>Scope</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+
+                <li>
+                    <a href="favorites.html">Favorites</a>
+                </li>
+
+            </ul>
+
+
+            <!-- Search and Predictive Results -->
+
+            <div class="search-wrapper">
+
+                <form class="search-form"
+                      id="searchForm"
+                      action="search.html"
+                      method="get"
+                      role="search">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        name="query"
+                        placeholder="Search movies..."
+                        aria-label="Search movies"
+                        aria-controls="searchSuggestions"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit"
+                            class="search-button">
+
+                        Search
+
+                    </button>
+
+                </form>
+
+                <div class="search-suggestions"
+                     id="searchSuggestions"
+                     aria-label="Suggested movies"
+                     hidden>
+
+                    <!-- Predictive search results -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Authentication -->
+
+            <div class="auth-controls" id="authControls">
+
+                <a href="login.html"
+                   class="btn btn-outline">
+
+                    Sign In
+
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-primary">
+
+                    Sign Up
+
+                </a>
+
+            </div>
+
+
+            <!-- Mobile Navigation -->
+
+            <button type="button"
+                    class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    aria-label="Toggle navigation"
+                    aria-controls="navLinks"
+                    aria-expanded="false">
+
+                &#9776;
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <main class="movie-page" id="moviePage">
+
+
+        <!-- ==============================
+             LOADING STATE
+        =============================== -->
+
+        <section class="movie-loading container"
+                 id="movieLoading"
+                 role="status"
+                 aria-live="polite">
+
+            <div class="loading-spinner"></div>
+
+            <p>Loading movie information...</p>
+
+        </section>
+
+
+        <!-- ==============================
+             ERROR STATE
+        =============================== -->
+
+        <section class="container"
+                 id="movieError"
+                 hidden>
+
+            <div class="error-state" role="alert">
+
+                <h1>Unable to Load Movie</h1>
+
+                <p id="movieErrorMessage">
+
+                    The requested movie could not be loaded.
+
+                </p>
+
+                <a href="index.html"
+                   class="btn btn-primary">
+
+                    Return Home
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             MOVIE CONTENT
+        =============================== -->
+
+        <div id="movieContent" hidden>
+
+
+            <!-- Movie Backdrop -->
+
+            <div class="movie-backdrop"
+                 id="movieBackdrop"
+                 aria-hidden="true">
+
+                <div class="movie-backdrop-overlay"></div>
+
+            </div>
+
+
+            <div class="container movie-page-container">
+
+
+                <!-- Breadcrumb Navigation -->
+
+                <nav class="breadcrumb"
+                     aria-label="Breadcrumb">
+
+                    <a href="index.html">Home</a>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span id="breadcrumbMovieTitle"
+                          aria-current="page">
+
+                        Movie Details
+
+                    </span>
+
+                </nav>
+
+
+                <!-- ==============================
+                     PRIMARY MOVIE LAYOUT
+                =============================== -->
+
+                <section class="movie-layout"
+                         aria-labelledby="movieTitle">
+
+
+                    <!-- COLUMN 1: MOVIE POSTER -->
+
+                    <aside class="movie-sidebar">
+
+                        <div class="detail-poster-container">
+
+                            <img
+                                id="moviePoster"
+                                class="detail-poster"
+                                src="assets/no-poster.svg"
+                                alt="Movie poster"
+                            >
+
+                        </div>
+
+
+                        <!-- Favorite Movie -->
+
+                        <button type="button"
+                                class="btn btn-primary movie-favorite-button"
+                                id="movieFavoriteButton"
+                                aria-pressed="false">
+
+                            <span id="movieFavoriteIcon"
+                                  aria-hidden="true">
+
+                                &#9825;
+
+                            </span>
+
+                            <span id="movieFavoriteText">
+
+                                Add to Favorites
+
+                            </span>
+
+                        </button>
+
+
+                        <!-- Movie Rating -->
+
+                        <div class="movie-score-card">
+
+                            <span class="score-label">
+
+                                TMDB Rating
+
+                            </span>
+
+                            <div class="movie-score">
+
+                                <span class="score-star"
+                                      aria-hidden="true">
+
+                                    &#9733;
+
+                                </span>
+
+                                <span id="movieRating">--</span>
+
+                                <span class="score-scale">/ 10</span>
+
+                            </div>
+
+                            <p class="vote-count"
+                               id="movieVoteCount">
+
+                                Rating information unavailable
+
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- MOVIE INFORMATION AREA -->
+
+                    <div class="movie-information">
+
+
+                        <!-- Movie Title and Metadata -->
+
+                        <header class="movie-heading">
+
+                            <h1 id="movieTitle">
+
+                                Movie Title
+
+                            </h1>
+
+                            <p class="movie-tagline"
+                               id="movieTagline"
+                               hidden>
+                            </p>
+
+                            <div class="detail-movie-meta">
+
+                                <span id="movieYear"></span>
+
+                                <span id="movieCertification"
+                                      hidden>
+                                </span>
+
+                                <span id="movieRuntime"></span>
+
+                            </div>
+
+                            <div class="movie-genres"
+                                 id="movieGenres">
+
+                                <!-- Dynamically generated genres -->
+
+                            </div>
+
+                        </header>
+
+
+                        <div class="movie-information-grid">
+
+
+                            <!-- COLUMN 2: MOVIE ACTORS -->
+
+                            <section class="cast-section"
+                                     aria-labelledby="castHeading">
+
+                                <h2 class="detail-section-heading"
+                                    id="castHeading">
+
+                                    Movie Actors
+
+                                </h2>
+
+                                <div class="cast-list"
+                                     id="movieCast">
+
+                                    <!-- Dynamically generated actors -->
+
+                                </div>
+
+                                <button type="button"
+                                        class="btn btn-outline"
+                                        id="showMoreCastButton"
+                                        hidden>
+
+                                    Show More Cast
+
+                                </button>
+
+                            </section>
+
+
+                            <!-- COLUMN 3: MOVIE DETAILS -->
+
+                            <section class="details-section"
+                                     aria-labelledby="detailsHeading">
+
+                                <h2 class="detail-section-heading"
+                                    id="detailsHeading">
+
+                                    Movie Details
+
+                                </h2>
+
+                                <dl class="movie-details-list">
+
+                                    <div class="detail-item">
+
+                                        <dt>Director</dt>
+
+                                        <dd id="movieDirector">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Release Date</dt>
+
+                                        <dd id="movieReleaseDate">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Runtime</dt>
+
+                                        <dd id="movieRuntimeDetail">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Genres</dt>
+
+                                        <dd id="movieGenreDetail">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Original Language</dt>
+
+                                        <dd id="movieLanguage">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Status</dt>
+
+                                        <dd id="movieStatus">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Budget</dt>
+
+                                        <dd id="movieBudget">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Box Office Revenue</dt>
+
+                                        <dd id="movieRevenue">--</dd>
+
+                                    </div>
+
+                                    <div class="detail-item">
+
+                                        <dt>Production Companies</dt>
+
+                                        <dd id="movieProduction">--</dd>
+
+                                    </div>
+
+                                </dl>
+
+                            </section>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     MOVIE OVERVIEW
+                =============================== -->
+
+                <section class="movie-overview-section"
+                         aria-labelledby="overviewHeading">
+
+                    <h2 class="detail-section-heading"
+                        id="overviewHeading">
+
+                        Overview
+
+                    </h2>
+
+                    <p class="movie-overview"
+                       id="movieOverview">
+
+                        No movie description available.
+
+                    </p>
+
+                </section>
+
+
+                <!-- ==============================
+                     MOVIE TRAILER
+                =============================== -->
+
+                <section class="movie-trailer-section"
+                         id="movieTrailerSection"
+                         aria-labelledby="trailerHeading"
+                         hidden>
+
+                    <h2 class="detail-section-heading"
+                        id="trailerHeading">
+
+                        Official Trailer
+
+                    </h2>
+
+                    <div class="trailer-container"
+                         id="movieTrailer">
+
+                        <!-- YouTube trailer embedded by JavaScript -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     RELATED MOVIES
+                =============================== -->
+
+                <section class="movie-section related-movies-section"
+                         id="relatedMoviesSection"
+                         aria-labelledby="relatedHeading"
+                         hidden>
+
+                    <div class="section-header">
+
+                        <h2 id="relatedHeading">
+
+                            Related Movies
+
+                        </h2>
+
+                    </div>
+
+                    <div class="movie-grid"
+                         id="relatedMovies">
+
+                        <!-- Dynamically generated movie cards -->
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         REUSABLE ACTOR TEMPLATE
+    =============================== -->
+
+    <template id="castCardTemplate">
+
+        <article class="cast-card">
+
+            <div class="cast-image-container">
+
+                <img class="cast-image"
+                     alt=""
+                     loading="lazy">
+
+            </div>
+
+            <div class="cast-information">
+
+                <h3 class="cast-name"></h3>
+
+                <p class="cast-character"></p>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- ==============================
+         REUSABLE MOVIE CARD TEMPLATE
+    =============================== -->
+
+    <template id="movieCardTemplate">
+
+        <article class="movie-card">
+
+            <div class="movie-poster-container">
+
+                <a class="movie-link">
+
+                    <img class="movie-poster"
+                         alt=""
+                         loading="lazy">
+
+                </a>
+
+                <span class="movie-rating"></span>
+
+                <button type="button"
+                        class="favorite-button"
+                        aria-label="Add to favorites"
+                        aria-pressed="false">
+
+                    &#9825;
+
+                </button>
+
+            </div>
+
+            <div class="movie-card-content">
+
+                <h3 class="movie-title">
+
+                    <a class="movie-title-link"></a>
+
+                </h3>
+
+                <p class="movie-year"></p>
+
+            </div>
+
+        </article>
+
+    </template>
+
+
+    <!-- ==============================
+         PREDICTIVE SEARCH TEMPLATE
+    =============================== -->
+
+    <template id="searchSuggestionTemplate">
+
+        <a class="search-suggestion">
+
+            <img class="suggestion-poster"
+                 alt=""
+                 loading="lazy">
+
+            <div class="suggestion-information">
+
+                <span class="suggestion-title"></span>
+
+                <span class="suggestion-year"></span>
+
+            </div>
+
+            <span class="suggestion-arrow"
+                  aria-hidden="true">
+
+                &#8250;
+
+            </span>
+
+        </a>
+
+    </template>
+
+
+    <!-- ==============================
+         APPLICATION STATUS
+    =============================== -->
+
+    <div class="app-status"
+         id="appStatus"
+         role="status"
+         aria-live="polite">
+    </div>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+
+                    Cine<span>Scope</span>
+
+                </a>
+
+                <p>
+
+                    Discover, explore, and save your favorite movies.
+
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="discover.html">Discover</a>
+
+                <a href="favorites.html">Favorites</a>
+
+            </div>
+
+            <div class="footer-attribution">
+
+                <h3>Movie Data</h3>
+
+                <a href="https://www.themoviedb.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    The Movie Database (TMDB)
+
+                </a>
+
+                <p>
+
+                    This product uses the TMDB API but is not
+                    endorsed or certified by TMDB.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 CineScope. Capstone II Project.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript Modules -->
+
+    <script type="module" src="js/movie.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

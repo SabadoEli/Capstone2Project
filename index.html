@@ -11,7 +11,8 @@
 
     <title>CineScope | Discover Movies</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+   <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/search.css">
 </head>
 
 <body>
@@ -34,19 +35,22 @@
                         Home
                     </a>
                 </li>
-                <li>
-                    <a href="discover.html">Discover</a>
-                </li>
+
                 <li>
                     <a href="favorites.html">Favorites</a>
                 </li>
             </ul>
 
+
+        <!-- Search and Predictive Results -->
+
+        <div class="search-wrapper">
+
             <form class="search-form"
-                  id="searchForm"
-                  action="search.html"
-                  method="get"
-                  role="search">
+                id="searchForm"
+                action="search.html"
+                method="get"
+                role="search">
 
                 <input
                     type="search"
@@ -54,14 +58,31 @@
                     name="query"
                     placeholder="Search movies..."
                     aria-label="Search movies"
+                    aria-controls="searchSuggestions"
+                    autocomplete="off"
                     required
                 >
 
-                <button type="submit" class="search-button">
+                <button type="submit"
+                        class="search-button">
+
                     Search
+
                 </button>
 
             </form>
+
+            <div class="search-suggestions"
+                id="searchSuggestions"
+                aria-label="Suggested movies"
+                hidden>
+
+                <!-- Predictive search results -->
+
+            </div>
+
+        </div>
+
 
             <div class="auth-controls" id="authControls">
 
@@ -370,6 +391,37 @@
     </template>
 
 
+<!-- Predictive Search Template -->
+
+<template id="searchSuggestionTemplate">
+
+    <a class="search-suggestion">
+
+        <img class="suggestion-poster"
+             alt=""
+             loading="lazy">
+
+        <div class="suggestion-information">
+
+            <span class="suggestion-title"></span>
+
+            <span class="suggestion-year"></span>
+
+        </div>
+
+        <span class="suggestion-arrow"
+              aria-hidden="true">
+
+            &#8250;
+
+        </span>
+
+    </a>
+
+</template>
+
+
+
     <!-- ==============================
          APPLICATION STATUS
     =============================== -->
@@ -444,6 +496,8 @@
     <!-- JavaScript modules -->
 
     <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/auth.js"></script>
 
 </body>
 

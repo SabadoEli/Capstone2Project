@@ -1407,3 +1407,78 @@ button:disabled {
     }
 
 }
+
+
+/* =========================================
+   AUTHENTICATED USER NAVIGATION
+========================================= */
+
+.auth-user-name {
+
+    color: #f5f5f7;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    max-width: 140px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+.auth-controls {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.auth-controls button {
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+.auth-controls button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+#accountBanner[hidden] {
+
+    display: none !important;
+
+}
+
+@media (max-width: 768px) {
+
+    .auth-user-name {
+
+        display: none;
+
+    }
+
+}
+
+/* =========================================
+   FAVORITE BUTTON PROCESSING STATE
+========================================= */
+
+.favorite-button:disabled,
+#featuredFavoriteButton:disabled,
+.movie-favorite-button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
