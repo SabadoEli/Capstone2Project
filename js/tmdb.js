@@ -3,7 +3,7 @@
    TMDB API CONFIGURATION
 ========================================= */
 
-const API_KEY = "YOUR_TMDB_API_KEY";
+const API_KEY = "f147872b2ab904620dad479c5d3a14c7";
 
 const BASE_URL = "https://api.themoviedb.org/3";
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p";
